@@ -1,0 +1,59 @@
+const lenis = new Lenis({
+    wrapper: document.querySelector('.scroll-container'),
+    lerp: 0.1,
+    duration: 1.2,
+    smoothTouch: true
+});
+lenis.on('scroll', e => {
+    console.log(e);
+});
+function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// Animate on Scroll
+const animatedElements = document.querySelectorAll('.animate-on');
+const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+};
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        } else {
+            entry.target.classList.remove('is-visible');
+        }
+    });
+});
+animatedElements.forEach(el => observer.observe(el));
+
+// Fixed Header
+$(window).on('scroll', () => $(".header").toggleClass("fixed", $(window).scrollTop() > 60));
+
+$(window).scroll(function() {
+    let st = $(this).scrollTop();
+
+    $(".banner__img").css({
+        "transform" : "translate(0px, " + st/5 + "px"
+    });
+});
+
+// Burger Menu
+$(".header__burgir").click(() => {
+    $("body").addClass("hidden");
+    $(".header__menu").addClass("active");
+    setTimeout(() => $(".header__menu").addClass("opacity"), 10);
+});
+$(".menu_close").click(() => {
+    $("body").removeClass("hidden");
+    $(".header__menu").removeClass("opacity");
+    setTimeout(() => $(".header__menu").removeClass("active"), 600);
+});
+
+// Rellax
+if ($(".rellax").length && window.innerWidth > 1199) new Rellax('.rellax');
